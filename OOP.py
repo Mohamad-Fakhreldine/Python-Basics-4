@@ -105,6 +105,11 @@ def deposit():
     current_account.deposit(float(deposit_amount))
     print("Deposit successful.")
 
+def withdraw():
+    deposit_amount = input ("Enter amount to withdraw: ")
+    current_account.withdraw(float(withdraw_amount))
+    print("Withdraw successful.")
+
 while True:
     print(prompt)
     choice = input("Select an option: ")
@@ -120,7 +125,7 @@ while True:
             elif logged_in_choice == "3":
                 deposit()
             elif logged_in_choice == "4":
-
+                withdraw()
             elif logged_in_choice == "5":
 
             elif logged_in_choice == "6":
