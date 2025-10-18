@@ -83,6 +83,7 @@ def login():
     else:
         print("Invalid credentials")
 
+#No user features implemented, so anyone can register an account
 def register_account():
     username = input("Enter a username: ").strip().lower()
     password = input("Enter a password: ").strip()
@@ -99,6 +100,11 @@ def view_account_info():
     print("Username: " + current_account.username)
     print("Balance: " + str(current_account.balance))
 
+def deposit():
+    deposit_amount = input ("Enter amount to deposit: ")
+    current_account.deposit(float(deposit_amount))
+    print("Deposit successful.")
+
 while True:
     print(prompt)
     choice = input("Select an option: ")
@@ -112,7 +118,7 @@ while True:
             elif logged_in_choice == "2":
                 view_account_info()
             elif logged_in_choice == "3":
-
+                deposit()
             elif logged_in_choice == "4":
 
             elif logged_in_choice == "5":
