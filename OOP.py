@@ -78,6 +78,16 @@ def login():
     else:
         print("Invalid credentials")
 
+def register_account():
+    username = input("Enter a username: ").strip().lower()
+    password = input("Enter a password: ").strip()
+    if search_accounts(username) is None:
+        new_account = Account(username, password)
+        accounts.append(new_account)
+        print("Account created successfully.")
+    else:
+        print("Username already exists.")
+
 while True:
     print(prompt)
     choice = input("Select an option: ")
@@ -87,7 +97,7 @@ while True:
             print(admin_prompt)
             logged_in_choice = input("Select an option: ")
             if logged_in_choice == "1":
-                
+                register_account()
             elif logged_in_choice == "2":
 
             elif logged_in_choice == "3":
@@ -97,7 +107,8 @@ while True:
             elif logged_in_choice == "5":
 
             elif logged_in_choice == "6":
-
+                logged_in = False
+                print("Logged out.")
             elif logged_in_choice == "7":
                 exit()
             else:
