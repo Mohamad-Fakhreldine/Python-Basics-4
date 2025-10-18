@@ -61,6 +61,9 @@ admin_prompt = """
 """
 accounts = []
 logged_in = False
+current_account = None
+admin_account = Account("admin", "admin123")
+accounts.append(admin_account)
 
 def search_accounts(username):
     for account in accounts:
@@ -69,12 +72,14 @@ def search_accounts(username):
     return None
 
 def login():
-    global logged_in
+    global logged_in, current_account
     username = input("\nEnter a username: ").strip().lower()
     password = input("\nEnter a password: ").strip()
-    if username == "admin" and password == "admin123":
+    account = search_accounts(username)
+    if account and account.password == password:
         logged_in = True
-        print("Logged in as admin.")
+        current_account = account
+        print("Logged in successfully.")
     else:
         print("Invalid credentials")
 
@@ -88,6 +93,12 @@ def register_account():
     else:
         print("Username already exists.")
 
+def view_account_info():
+    print("\nAccount information: ")
+    print("\n------------------------")
+    print("Username: " + current_account.username)
+    print("Balance: " + str(current_account.balance))
+
 while True:
     print(prompt)
     choice = input("Select an option: ")
@@ -99,7 +110,7 @@ while True:
             if logged_in_choice == "1":
                 register_account()
             elif logged_in_choice == "2":
-
+                view_account_info()
             elif logged_in_choice == "3":
 
             elif logged_in_choice == "4":
