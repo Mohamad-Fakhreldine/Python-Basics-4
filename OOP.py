@@ -110,6 +110,13 @@ def withdraw():
     current_account.withdraw(float(withdraw_amount))
     print("Withdraw successful.")
 
+def transfer():
+    target_username = input("Enter the target account username: ").strip().lower()
+    target_account = search_accounts(target_username)
+    if target_account:
+        transfer_amount = input("Enter amount to transfer: ")
+        current_account.transfer(float(transfer_amount), target_account)
+
 while True:
     print(prompt)
     choice = input("Select an option: ")
@@ -127,7 +134,7 @@ while True:
             elif logged_in_choice == "4":
                 withdraw()
             elif logged_in_choice == "5":
-
+                transfer()
             elif logged_in_choice == "6":
                 logged_in = False
                 print("Logged out.")
