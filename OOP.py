@@ -17,7 +17,7 @@ class Account:
             print("Insufficient balance.")
     
     def deposit(self, amount):
-        if amount > 0 and amount <= self.balance:
+        if amount > 0:
             self.balance += amount
         elif amount <= 0:
             print("Invalid amount.")
@@ -39,10 +39,70 @@ class Account:
             else:
                 print("Insufficient balance.")
 
+prompt = """
+1. Login to an existing account
+2. Register a new account
+3. View account details
+4. Deposit money
+5. Withdraw money
+6. Transfer money to another account
+7. Logout
+8. Exit
+"""
+
+admin_prompt = """
+1. Register a new account
+2. View account details
+3. Deposit money
+4. Withdraw money
+5. Transfer money to another account
+6. Logout
+7. Exit
+"""
 accounts = []
+logged_in = False
 
 def search_accounts(username):
     for account in accounts:
         if account.username == username:
             return account
     return None
+
+def login():
+    global logged_in
+    username = input("\nEnter a username: ").strip().lower()
+    password = input("\nEnter a password: ").strip()
+    if username == "admin" and password == "admin123":
+        logged_in = True
+        print("Logged in as admin.")
+    else:
+        print("Invalid credentials")
+
+while True:
+    print(prompt)
+    choice = input("Select an option: ")
+    if choice == "1":
+        login()
+        while logged_in:
+            print(admin_prompt)
+            logged_in_choice = input("Select an option: ")
+            if logged_in_choice == "1":
+                
+            elif logged_in_choice == "2":
+
+            elif logged_in_choice == "3":
+
+            elif logged_in_choice == "4":
+
+            elif logged_in_choice == "5":
+
+            elif logged_in_choice == "6":
+
+            elif logged_in_choice == "7":
+                exit()
+            else:
+                print("Invalid option.")
+    elif choice == "8":
+        exit()
+    else:
+        print("Please login first.")
